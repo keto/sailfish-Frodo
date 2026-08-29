@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Pami Ketolainen <pami.ketolainen@gmail.com>
+Date: Wed, 26 Aug 2026 14:07:28 +0300
+Subject: [PATCH] Enable commandline parsing without GTK
+
+---
+ configure.ac | 4 ++++
+ src/main.cpp | 3 +--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/configure.ac b/configure.ac
+index e37fae772e5f277f36eaddb5a95ace0afe1d0811..3ebc3e1f41bc54f22ef19b53b249bc65b6940fce 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -15,6 +15,10 @@ AM_PATH_SDL2(2.30.0, AC_DEFINE(HAVE_SDL, 1, [SDL support is enabled]), AC_MSG_ER
+ CPPFLAGS="$CPPFLAGS $SDL_CFLAGS"
+ LIBS="$LIBS $SDL_LIBS"
+ 
++PKG_CHECK_MODULES(GLIB, [glib-2.0 >= 2.0])
++CPPFLAGS="$CPPFLAGS $GLIB_CFLAGS"
++LIBS="$LIBS $GLIB_LIBS"
++
+ PKG_CHECK_MODULES(GTK, [gtk+-3.0 >= 3.24], HAVE_GTK=yes, HAVE_GTK=no)
+ if [[ $HAVE_GTK = yes ]]; then
+   AC_DEFINE(HAVE_GTK, 1, [GTK preferences GUI is enabled])
+diff --git a/src/main.cpp b/src/main.cpp
+index 1a47352104ac49421a45f34a25ee79adf4c11d98..9847e69506861834deda292ef4d127de21a75277 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -28,6 +28,7 @@
+ #include "Prefs.h"
+ #include "Version.h"
+ 
++#include <glib.h>
+ #ifdef HAVE_GTK
+ #include <gtk/gtk.h>
+ #endif
+@@ -52,7 +53,6 @@ C64 * TheC64 = nullptr;		// Global C64 object
+ 
+ void Frodo::ProcessArgs(int argc, char ** argv)
+ {
+-#ifdef HAVE_GTK
+ 	gchar * config_file = nullptr;
+ 	gchar ** remaining_args = nullptr;
+ 
+@@ -126,7 +126,6 @@ void Frodo::ProcessArgs(int argc, char ** argv)
+ 
+ 		g_strfreev(remaining_args);
+ 	}
+-#endif
+ }
+ 
+ 

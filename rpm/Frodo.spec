@@ -7,7 +7,7 @@ URL: http://frodo.cebix.net/
 Source0: %{name}-%{version}.tar.gz
 Patch1: 0001-backport-Fix-build-without-GTK.patch
 Patch2: 0002-backport-Make-GTK-optional.patch
-
+Patch3: 0003-Enable-commandline-parsing-without-GTK.patch
 
 BuildRequires: gcc-c++
 BuildRequires: make
@@ -16,6 +16,7 @@ BuildRequires: autoconf-archive
 BuildRequires: automake
 BuildRequires: libtool
 BuildRequires: pkgconfig(sdl2)
+BuildRequires: pkgconfig(glib-2.0)
 BuildRequires: desktop-file-utils
 
 %description
