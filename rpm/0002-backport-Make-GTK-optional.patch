@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Apaczer <94932128+Apaczer@users.noreply.github.com>
+Date: Sun, 15 Feb 2026 11:19:57 +0100
+Subject: [PATCH] backport: Make GTK optional
+
+(cherry picked from commit 59f096d08ff483dd1826bdb4e36d9ff26a384e90)
+---
+ README.md    | 2 +-
+ configure.ac | 3 +--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/README.md b/README.md
+index 5bd0883e3c79c030d1791ec5f7aaf15a4cf99cab..7c92ac47aa5990fabe6dd5396479e06493d52ccb 100644
+--- a/README.md
++++ b/README.md
+@@ -14,7 +14,7 @@ Prerequisites:
+ 
+ * A C++20 compiler
+ * SDL (Simple DirectMedia Layer) 2.x
+-* GTK 3
++* GTK 3 [optional]
+ 
+ Frodo can be compiled and installed in the usual way:
+ 
+diff --git a/configure.ac b/configure.ac
+index e633e73c3ae346b767c548e662cd2bd1b1b9314f..e37fae772e5f277f36eaddb5a95ace0afe1d0811 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -15,8 +15,7 @@ AM_PATH_SDL2(2.30.0, AC_DEFINE(HAVE_SDL, 1, [SDL support is enabled]), AC_MSG_ER
+ CPPFLAGS="$CPPFLAGS $SDL_CFLAGS"
+ LIBS="$LIBS $SDL_LIBS"
+ 
+-HAVE_GTK=no
+-PKG_CHECK_MODULES(GTK, [gtk+-3.0 >= 3.24], HAVE_GTK=yes)
++PKG_CHECK_MODULES(GTK, [gtk+-3.0 >= 3.24], HAVE_GTK=yes, HAVE_GTK=no)
+ if [[ $HAVE_GTK = yes ]]; then
+   AC_DEFINE(HAVE_GTK, 1, [GTK preferences GUI is enabled])
+   CPPFLAGS="$CPPFLAGS $GTK_CFLAGS"

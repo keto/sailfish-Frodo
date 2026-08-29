@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Carlo Bramini <carlo_bramini@users.sourceforge.net>
+Date: Mon, 6 Oct 2025 10:38:48 +0200
+Subject: [PATCH] backport: Fix build without GTK
+
+(cherry picked from commit daa9a2e9f33abc87759b1e0e629061cf3180a1ef)
+---
+ src/Prefs_none.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/Prefs_none.h b/src/Prefs_none.h
+index 9141bf68497b95eb35bb1b44f52e0148371383d3..34fd83752a85f221d44f6cbcbb5baf3678883583 100644
+--- a/src/Prefs_none.h
++++ b/src/Prefs_none.h
+@@ -19,7 +19,7 @@
+  */
+ 
+ 
+-bool Prefs::ShowEditor(bool startup, std::filesystem::path prefs_path, std::filesystem::path snapshot_path);
++bool Prefs::ShowEditor(bool startup, std::filesystem::path prefs_path, std::filesystem::path snapshot_path)
+ {
+     // No prefs editor implemented
+ 	return startup;
